@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: transparent; /* Widget ke liye transparent background */
+  }
+
+  .clock-container {
+    /* Yeh property hi text ko vertically stack karti hai */
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    
+    /* Font style */
+    font-family: sans-serif; /* Yahan tu apna download kiya hua font naam daal sakta hai */
+    font-weight: 900;
+    font-size: 150px;
+    line-height: 0.8;
+    color: white;
+    letter-spacing: -10px; /* Letters ke beech ka gap kam karne ke liye */
+  }
+</style>
+</head>
+<body>
+
+  <div class="clock-container" id="clock">0715</div>
+
+  <script>
+    function updateClock() {
+      const now = new Date();
+      // Hour aur Minute ko 2 digits mein convert kiya
+      const h = now.getHours().toString().padStart(2, '0');
+      const m = now.getMinutes().toString().padStart(2, '0');
+      
+      // Vertical look ke liye text update
+      document.getElementById('clock').innerText = h + m;
+    }
+    
+    // Har second clock update hogi
+    setInterval(updateClock, 1000);
+    updateClock();
+  </script>
+</body>
+</html>
